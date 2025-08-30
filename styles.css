@@ -1,0 +1,109 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #1e1e2f;
+  color: #fff;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.pokemons-form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: #f9f9f9;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  max-width: 700px;
+  margin: 2rem auto;
+}
+
+.pokemons-form label {
+  font-size: 1rem;
+  font-weight: bold;
+  color: #2a2a2a;
+  margin-right: 0.5rem;
+}
+
+.pokemons-form select {
+  padding: 0.6rem 1rem;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 200ms ease;
+}
+
+.pokemons-form select:hover {
+  border-color: #ffcb05;
+}
+
+.button {
+  padding: 0.6rem 1.4rem;
+  background-color: #ffcb05;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #2a75bb;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.button:hover {
+  transform: scale(1.05);
+}
+
+
+.pokemons-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.pokemon-card {
+  background: #2b2d42;
+  border-radius: 1rem;
+  overflow: hidden;
+  text-align: center;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  padding-bottom: 1rem;
+}
+
+.pokemon-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+.pokemon-description:first-child {
+  font-size: 1.2rem;
+  padding: 0.8rem;
+  background: #3a3c5c;
+  color: #f9f9f9;
+}
+
+.pokemon-description {
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+  color: #ddd;
+}
+
+.pokemon-image {
+  width: 100%;
+  height: auto;
+  background-color: #444;
+}
