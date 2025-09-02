@@ -38,23 +38,20 @@ async function getCharacters() {
     const response = await fetch(`${baseUrl}/pokemon?limit=100`);
     if (!response.ok) throw new Error(response.status);
 
-    const pokemonsData = await response.json();
-    const pokemonsResult = pokemonsData.results;
+    const pokemonsJSON = await response.json()
+    const pokemonsResult = pokemonsJSON.results
 
-    const pokemonsArray = []
+    const pokemonsData = await Promise.all(
+      pokemonsResult.map(pokemon => fetch(pokemon.url).then(res => res.json()))
+    );
+ 
+    const filteredPokemons = formData === "pokemon-all" 
+        ? pokemonsData 
+        : pokemonsData.filter(pokemon => pokemon.types.map(t => t.type.name).includes(formData));
 
-    for (const pokemon of pokemonsResult) {
-        const pokemonUrl = await fetch(pokemon.url)
-        const pokemonData = await pokemonUrl.json()
-        if (formData === "pokemon-all") {
-            pokemonsArray.push(pokemonData)
-        } else {
-            pokemonData.types[0].type.name === formData ? pokemonsArray.push(pokemonData) : console.log("Pokemon no coincide con el tipo");
-        }
-    }
+    console.log(filteredPokemons);
+    return filteredPokemons;
 
-    console.log(pokemonsArray)
-    return pokemonsArray;
   } catch (error) {
     console.error(error.message);
   }
@@ -69,12 +66,13 @@ async function filterCharactersTypes(containerId) {
 
     for (const pokemon of pokemonsData) {
         const pokemonCard = createElement("div", "pokemon-card");
+        const types = pokemon.types.map(t => t.type.name)
 
         const info = [
             ["Name", pokemon.name],
             ["Weight", pokemon.weight],
             ["Height", pokemon.height],
-            ["Type", pokemon.types[0].type.name]
+            ["Types", types.join(", ")]
         ];
 
         const image = createImg("pokemon-image", pokemon.sprites.front_default, `Foto frontal del pokemon ${pokemon.name}`);
